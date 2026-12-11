@@ -119,6 +119,10 @@
       from { opacity: 0; transform: translateY(36px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes awZoomOutReveal {
+      from { opacity: 0; transform: scale(1.12); }
+      to { opacity: 1; transform: scale(1); }
+    }
     @keyframes awMaskReveal {
       from { clip-path: inset(100% 0 0 0); transform: scale(1.1); }
       to { clip-path: inset(0 0 0 0); transform: scale(1); }
@@ -878,12 +882,12 @@
     }
 
     /* ============================================================
-       FULL-WIDTH 3-COLUMN CASE ARCHIVE GRID (ZERO BLANK SPACE)
+       FULL-WIDTH PROJECT ROWS
     ============================================================ */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
+      grid-template-columns: 1fr;
+      gap: 22px;
     }
     .cards-grid.hidden { display: none; }
 
@@ -891,8 +895,8 @@
       position: relative;
       background: linear-gradient(180deg, rgba(16, 22, 22, 0.92), rgba(9, 10, 12, 0.98));
       border: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
       overflow: hidden;
       transition: transform 0.55s var(--ease-aw), border-color 0.4s ease, box-shadow 0.55s ease;
     }
@@ -918,7 +922,7 @@
 
     .card-media {
       position: relative;
-      aspect-ratio: 16 / 10;
+      min-height: 280px;
       background: #080a0b;
       overflow: hidden;
       cursor: pointer;
@@ -1301,7 +1305,7 @@
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 38px 100px rgba(0, 0, 0, 0.94);
-      animation: awFadeUp 0.4s var(--ease-aw);
+      animation: awZoomOutReveal 0.75s var(--ease-aw);
     }
 
     .read-progress {
@@ -1544,7 +1548,6 @@
        RESPONSIVE BREAKPOINTS
     ============================================================ */
     @media (max-width: 1120px) {
-      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .archive-controls { grid-template-columns: 1fr; }
       .search-input { width: 100%; }
       .nav-links { gap: 20px; }
@@ -1561,9 +1564,13 @@
       .hide-mobile { display: none; }
     }
     @media (max-width: 640px) {
-      .cards-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .card-media { min-height: 0; aspect-ratio: 16 / 10; }
       .hero-meta-strip { grid-template-columns: 1fr; gap: 12px; }
       .modal-body { padding: 22px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-window { animation-duration: 0.01ms; }
     }
     .dossier-preview {
       width: 100%;
@@ -2445,7 +2452,7 @@
 
         const card = document.createElement("article");
         card.className = "project-card aw-curtain";
-        card.style.transitionDelay = `${(idx % 3) * 0.08}s`;
+        card.style.transitionDelay = `${Math.min(idx, 4) * 0.06}s`;
         card.innerHTML = `
           <div class="card-media ${isPosterPair ? "is-poster-pair" : ""}" onclick="openDossier(${p.id}, 'scroll')">
             <span class="media-index">CASE ${p.num}</span>
