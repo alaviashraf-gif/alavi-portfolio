@@ -686,6 +686,13 @@
       max-width: 1380px;
       margin: 0 auto;
     }
+    .project-archive {
+      padding-right: clamp(18px, 3vw, 48px);
+      padding-left: clamp(18px, 3vw, 48px);
+    }
+    .project-archive .container {
+      max-width: none;
+    }
 
     .section-header {
       display: flex;
@@ -899,6 +906,14 @@
       grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
       overflow: hidden;
       transition: transform 0.55s var(--ease-aw), border-color 0.4s ease, box-shadow 0.55s ease;
+    }
+    .project-card.is-photo .card-media {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .project-card.is-photo .card-body {
+      grid-column: 1;
+      grid-row: 1;
     }
     .project-card::before {
       content: "";
@@ -1565,6 +1580,8 @@
     }
     @media (max-width: 640px) {
       .project-card { grid-template-columns: 1fr; }
+      .project-card.is-photo .card-media,
+      .project-card.is-photo .card-body { grid-column: auto; grid-row: auto; }
       .card-media { min-height: 0; aspect-ratio: 16 / 10; }
       .hero-meta-strip { grid-template-columns: 1fr; gap: 12px; }
       .modal-body { padding: 22px 20px; }
@@ -1719,7 +1736,7 @@
     <div class="chapter-divider"></div>
 
     <!-- 14 PROJECTS ARCHIVE -->
-    <section class="chapter-section tone-obsidian" id="projects">
+    <section class="chapter-section tone-obsidian project-archive" id="projects">
       <div class="container">
         <div class="section-header aw-reveal">
           <div>
@@ -2123,21 +2140,21 @@
       {
         id: 8, num: "08",
         course: "News Sourcing and Gathering",
-        type: "Field Video Report (Drive)",
+        type: "Field Video Report (YouTube)",
         title: "প্রচ্ছদের জগতে এআই-এর অবাধ বিচরণ",
         ciTheme: "PRECARIOUS: Living Without Security",
         term: "Fall 2026",
         categories: ["video"],
         isVideo: true,
-        youtubeId: "",
-        embedUrl: "https://drive.google.com/file/d/1Pw4Dr_y06XapUSRoEqiXzLl66Ih6ZhUz/preview",
-        externalUrl: "https://drive.google.com/file/d/1Pw4Dr_y06XapUSRoEqiXzLl66Ih6ZhUz/view?usp=sharing",
-        image: "https://images.pexels.com/photos/36086758/pexels-photo-36086758.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        embedUrl: "https://www.youtube.com/embed/biPqmZgtT2I?autoplay=1&rel=0",
+        externalUrl: "https://youtu.be/biPqmZgtT2I",
+        youtubeId: "biPqmZgtT2I",
+        image: "https://img.youtube.com/vi/biPqmZgtT2I/hqdefault.jpg",
         fileUrl: "./files/project-08.mp4",
         proofImages: [],
         description: "Multi-source field video investigation across Dhaka's Bangla Bazar publishing quarter investigating how an estimated 90% surge in AI book covers collides with shrinking print runs (1,000 copies down to 300), fixed metal-plate costs, and a resurgence of hand-painted watercolor covers.",
         justification: "Grounded abstract AI debates in Dhaka's real printing economy—triangulating traditional illustrators (3,000–5,000 BDT / 10–15 days), offset printers, publishers, and AI desktop operators (1,000 BDT / 30 minutes).",
-        workText: "Video Link: https://drive.google.com/file/d/1Pw4Dr_y06XapUSRoEqiXzLl66Ih6ZhUz/view?usp=sharing\n\nProject Essay:\n\nMost conversations about generative artificial intelligence frame the technology as a simple binary: futuristic efficiency versus human obsolescence. When our team set out to produce an in-depth video report for News Sourcing and Gathering, we wanted to test that narrative against lived reality on the streets of Dhaka. Walking through the bookstalls of Bangla Bazar—along Northbrook Hall Road, Chittaranjan Avenue, and the alleys surrounding Beauty Boarding—offered an immediate visual hook: stall after stall saturated with brightly colored, mathematically symmetrical, yet strangely lifeless AI-generated book covers. Our editorial goal was to look past the surface aesthetic shock and uncover the economic, psychological, and cultural forces driving this transformation.\n\nStrong sourcing formed the backbone of the report. Rather than relying on secondary commentary or social media outrage, we structured our field gathering around triangulating perspectives across the publishing ecosystem. Speaking with local illustrators provided the emotional and artistic anchor of the piece—captured vividly in one artist’s observation of AI covers: \"Looking at it makes the mind hesitate and the desire to buy goes away.\" Stepping off the main bookstalls into cramped offset print offices off Chittaranjan Avenue, however, complicated the narrative in vital journalistic ways. Through conversations with publishers and printers, we gathered hard market metrics showing that print runs have collapsed from roughly 1,000 copies a decade ago to just 300 copies today due to imported paper inflation and reduced reader spending. With fixed metal-plate setup costs spread across far fewer units, paying a traditional artist 3,000–5,000 BDT (up from 2,000 BDT a decade ago) became financially punishing, pushing cash-strapped publishers toward local \"computer designers\" offering AI covers for 1,000 BDT.\n\nTo organize these findings clearly for viewers, we built the video around a four-part narrative arc. The opening establishes the sensory atmosphere of Bangla Bazar and introduces the \"hollow handshake\"—the psychological disconnect readers feel when a cover lacks human intentionality. The second act pivots to the \"cold economics of survival,\" using clear comparisons of print runs and artist fees to explain why publishers compromise despite declining quality. The third act contrasts creative labor directly: the traditional illustrator’s 10 to 15 days of \"biological processing time\"—reading manuscripts, navigating Dhaka’s streets, and finding mood—against the 30 minutes it takes an operator to churn out ten algorithmic variations. Finally, the closing act introduces an unexpected counter-movement: a \"watercolor renaissance,\" where surviving artists embrace raw ink, paper grain, and visible brushstrokes as undeniable proof of authenticity, turning hand-painted covers into the publishing world's equivalent of vinyl records in the age of streaming.\n\nVisually and aurally, our production choices were guided by contrast. We paired the loud mechanical clatter of offset presses, stacks of untrimmed newsprint, and intimate close-ups of physical brushwork against the sterile speed of desktop prompt generation. This visual grammar reinforced our central journalistic thesis without editorializing: while automation inevitably captures the low-cost baseline of production, it cannot replicate the human friction that gives cultural artifacts lasting worth. By balancing empathy for struggling publishers with clear-eyed documentation of the threat facing illustrators, the report demonstrated how disciplined field sourcing turns a polarized cultural debate into grounded, illuminating journalism.",
+        workText: "Video Link: https://youtu.be/biPqmZgtT2I\n\nProject Essay:\n\nMost conversations about generative artificial intelligence frame the technology as a simple binary: futuristic efficiency versus human obsolescence. When our team set out to produce an in-depth video report for News Sourcing and Gathering, we wanted to test that narrative against lived reality on the streets of Dhaka. Walking through the bookstalls of Bangla Bazar—along Northbrook Hall Road, Chittaranjan Avenue, and the alleys surrounding Beauty Boarding—offered an immediate visual hook: stall after stall saturated with brightly colored, mathematically symmetrical, yet strangely lifeless AI-generated book covers. Our editorial goal was to look past the surface aesthetic shock and uncover the economic, psychological, and cultural forces driving this transformation.\n\nStrong sourcing formed the backbone of the report. Rather than relying on secondary commentary or social media outrage, we structured our field gathering around triangulating perspectives across the publishing ecosystem. Speaking with local illustrators provided the emotional and artistic anchor of the piece—captured vividly in one artist’s observation of AI covers: \"Looking at it makes the mind hesitate and the desire to buy goes away.\" Stepping off the main bookstalls into cramped offset print offices off Chittaranjan Avenue, however, complicated the narrative in vital journalistic ways. Through conversations with publishers and printers, we gathered hard market metrics showing that print runs have collapsed from roughly 1,000 copies a decade ago to just 300 copies today due to imported paper inflation and reduced reader spending. With fixed metal-plate setup costs spread across far fewer units, paying a traditional artist 3,000–5,000 BDT (up from 2,000 BDT a decade ago) became financially punishing, pushing cash-strapped publishers toward local \"computer designers\" offering AI covers for 1,000 BDT.\n\nTo organize these findings clearly for viewers, we built the video around a four-part narrative arc. The opening establishes the sensory atmosphere of Bangla Bazar and introduces the \"hollow handshake\"—the psychological disconnect readers feel when a cover lacks human intentionality. The second act pivots to the \"cold economics of survival,\" using clear comparisons of print runs and artist fees to explain why publishers compromise despite declining quality. The third act contrasts creative labor directly: the traditional illustrator’s 10 to 15 days of \"biological processing time\"—reading manuscripts, navigating Dhaka’s streets, and finding mood—against the 30 minutes it takes an operator to churn out ten algorithmic variations. Finally, the closing act introduces an unexpected counter-movement: a \"watercolor renaissance,\" where surviving artists embrace raw ink, paper grain, and visible brushstrokes as undeniable proof of authenticity, turning hand-painted covers into the publishing world's equivalent of vinyl records in the age of streaming.\n\nVisually and aurally, our production choices were guided by contrast. We paired the loud mechanical clatter of offset presses, stacks of untrimmed newsprint, and intimate close-ups of physical brushwork against the sterile speed of desktop prompt generation. This visual grammar reinforced our central journalistic thesis without editorializing: while automation inevitably captures the low-cost baseline of production, it cannot replicate the human friction that gives cultural artifacts lasting worth. By balancing empathy for struggling publishers with clear-eyed documentation of the threat facing illustrators, the report demonstrated how disciplined field sourcing turns a polarized cultural debate into grounded, illuminating journalism.",
         reflection: "Proved that first assumptions rarely survive real field sourcing: understanding fixed plate math replaced simplistic blame with structural economic context."
       },
       {
@@ -2389,6 +2406,8 @@
     // =========================================================================
     // FILTERING & RENDERING
     // =========================================================================
+    const PROJECT_ORDER = ["07", "14", "13", "12", "08", "01", "05", "10", "09", "06", "03", "02", "04", "11"];
+
     function getFilteredProjects() {
       const q = currentSearch.trim().toLowerCase();
       return PROJECTS.filter((p) => {
@@ -2399,7 +2418,7 @@
           .join(" ")
           .toLowerCase()
           .includes(q);
-      });
+      }).sort((a, b) => PROJECT_ORDER.indexOf(a.num) - PROJECT_ORDER.indexOf(b.num));
     }
 
     function escapeAttr(str) {
@@ -2451,11 +2470,10 @@
           : "";
 
         const card = document.createElement("article");
-        card.className = "project-card aw-curtain";
+        card.className = `project-card aw-curtain ${p.isVideo ? "is-video" : "is-photo"}`;
         card.style.transitionDelay = `${Math.min(idx, 4) * 0.06}s`;
         card.innerHTML = `
           <div class="card-media ${isPosterPair ? "is-poster-pair" : ""}" onclick="openDossier(${p.id}, 'scroll')">
-            <span class="media-index">CASE ${p.num}</span>
             <span class="media-format-badge">${p.type}</span>
             ${mediaInner}
             ${playBtnHtml}
@@ -2533,13 +2551,6 @@
             <p>${p.description}</p>
             <h4>CI Theme — ${p.ciTheme}</h4>
             <p>${p.justification}</p>
-          `
-        },
-        {
-          label: "Full Academic Work",
-          html: `
-            <h4>Complete Manuscript / Report</h4>
-            <p>${p.workText}</p>
           `
         }
       ];
