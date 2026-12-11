@@ -306,6 +306,7 @@
     ============================================================ */
     .hero {
       position: relative;
+      isolation: isolate;
       min-height: 100vh;
       width: 100%;
       display: flex;
@@ -321,6 +322,30 @@
         /* Streetlamp Amber Wash */
         radial-gradient(ellipse 40% 40% at 52% 45%, rgba(214, 156, 70, 0.08), transparent 70%),
         linear-gradient(180deg, #090608 0%, #070d0c 58%, #060709 100%);
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      filter: brightness(0.48) saturate(0.8);
+    }
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 7, 9, 0.62), rgba(6, 7, 9, 0.12) 68%, rgba(6, 7, 9, 0.32)),
+        linear-gradient(180deg, rgba(6, 7, 9, 0.28), rgba(6, 7, 9, 0.46));
     }
 
     /* BTAS Art Deco Vertical Noir Light Shafts */
@@ -378,7 +403,7 @@
       max-width: 1380px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.72fr);
+      grid-template-columns: minmax(0, 1fr);
       gap: clamp(36px, 5vw, 84px);
       align-items: center;
     }
@@ -524,99 +549,6 @@
       border-color: var(--amber-lamp);
       background: rgba(214, 156, 70, 0.1);
       transform: translateY(-2px);
-    }
-
-    /* Noir Monolith Portrait Frame */
-    .portrait-stage {
-      position: relative;
-      justify-self: end;
-      width: 100%;
-      max-width: 390px;
-    }
-    .portrait-stage::before {
-      content: "";
-      position: absolute;
-      top: -14px; right: -14px;
-      width: 84px; height: 84px;
-      border-top: 2px solid var(--crimson-sky);
-      border-right: 2px solid var(--crimson-sky);
-      pointer-events: none;
-      z-index: 5;
-    }
-    .portrait-stage::after {
-      content: "";
-      position: absolute;
-      bottom: 24px; left: -14px;
-      width: 84px; height: 84px;
-      border-bottom: 2px solid var(--amber-lamp);
-      border-left: 2px solid var(--amber-lamp);
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .portrait-frame {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      background: #0d0a0c;
-      border: 1px solid var(--rule-crimson);
-      overflow: hidden;
-      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.85), 0 0 60px rgba(143, 17, 29, 0.22);
-      cursor: zoom-in;
-    }
-    .portrait-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(13, 28, 24, 0.18) 0%, transparent 38%, rgba(6, 7, 9, 0.84) 100%);
-      pointer-events: none;
-    }
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      filter: contrast(1.06) saturate(0.92);
-      transition: transform 1.2s var(--ease-aw), filter 0.7s ease;
-    }
-    .portrait-frame:hover img {
-      transform: scale(1.05);
-      filter: contrast(1.08) saturate(1.04);
-    }
-
-    .portrait-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      background: radial-gradient(circle at 50% 25%, #2b090f, #090e0d 72%);
-      color: var(--ivory-soft);
-      font-family: var(--font-editorial);
-    }
-    .portrait-fallback code {
-      margin-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--amber-soft);
-      background: rgba(0, 0, 0, 0.55);
-      padding: 4px 10px;
-      border: 1px solid var(--rule-crimson);
-    }
-
-    .portrait-caption {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--mist);
     }
 
     .scroll-cue {
@@ -937,7 +869,9 @@
 
     .card-media {
       position: relative;
-      min-height: 280px;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+      align-self: center;
       background: #080a0b;
       overflow: hidden;
       cursor: pointer;
@@ -1573,7 +1507,6 @@
     @media (max-width: 900px) {
       .nav-links, .nav-cta { display: none; }
       .hero-inner, .intro-grid, .two-col, .footer-grid { grid-template-columns: 1fr; }
-      .portrait-stage { justify-self: start; max-width: 300px; }
       .hero-meta-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .modal-poster-pair { grid-template-columns: 1fr; }
       .hide-mobile { display: none; }
@@ -1582,7 +1515,7 @@
       .project-card { grid-template-columns: 1fr; }
       .project-card.is-photo .card-media,
       .project-card.is-photo .card-body { grid-column: auto; grid-row: auto; }
-      .card-media { min-height: 0; aspect-ratio: 16 / 10; }
+      .card-media { aspect-ratio: 16 / 9; }
       .hero-meta-strip { grid-template-columns: 1fr; gap: 12px; }
       .modal-body { padding: 22px 20px; }
     }
@@ -1609,14 +1542,6 @@
 
   <!-- FIXED FULL-WIDTH ALAN WAKE 2 STYLE NAVIGATION -->
   <header class="site-nav" id="siteNav">
-    <a class="nav-brand" href="#hero">
-      <div class="nav-brand-mark"></div>
-      <div>
-        <div class="nav-brand-title">Alavi Archive</div>
-        <div class="nav-brand-sub">MSJ 4299 • Academic Portfolio</div>
-      </div>
-    </a>
-
     <nav aria-label="Primary navigation">
       <ul class="nav-links">
         <li><a href="#hero" class="active">Overview</a></li>
@@ -1638,6 +1563,9 @@
   <main>
     <!-- FULL-BLEED CINEMATIC HERO -->
     <section class="hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="./images/my-photo.jpg" alt="" />
+      </div>
       <div class="hero-beams"></div>
       <div class="hero-fog"></div>
       <div class="hero-ghost-type" data-parallax="0.14">ARCHIVE</div>
@@ -1671,20 +1599,6 @@
           <div class="hero-actions aw-load aw-d4">
             <a href="#projects" class="btn-aw-primary">▶ Enter Case Archive</a>
             <a href="./Alavi_Ashraf_Eram_231012050_MSJ_Portfolio_Draft.docx" class="btn-aw-ghost" target="_blank" rel="noopener">↓ Full Portfolio Draft</a>
-          </div>
-        </div>
-
-        <div class="portrait-stage aw-load aw-d2" data-parallax="-0.06">
-          <div class="portrait-frame" onclick="openLightbox(document.getElementById('heroPortrait').src, 'Alavi Ashraf Eram — ULAB ID 231012050')">
-            <img id="heroPortrait" src="./images/my-photo.jpg" alt="Alavi Ashraf Eram" />
-            <div class="portrait-fallback" id="portraitFallback">
-              <span>Place your portrait inside</span>
-              <code>images/my-photo.jpg</code>
-            </div>
-          </div>
-          <div class="portrait-caption">
-            <span>ID 231012050 • Fall 2026</span>
-            <span>Dhaka, Bangladesh</span>
           </div>
         </div>
       </div>
@@ -1926,23 +1840,6 @@
       }
     }
 
-    // Portrait smart fallback (.jpg -> .png -> .jpeg -> placeholder)
-    (function setupPortraitFallback() {
-      const img = document.getElementById("heroPortrait");
-      const fallback = document.getElementById("portraitFallback");
-      const tries = ["./images/my-photo.jpg", "./images/my-photo.png", "./images/my-photo.jpeg"];
-      let idx = 0;
-      img.addEventListener("error", () => {
-        idx++;
-        if (idx < tries.length) {
-          img.src = tries[idx];
-        } else {
-          img.style.display = "none";
-          fallback.style.display = "flex";
-        }
-      });
-    })();
-
     // =========================================================================
     // PROJECTS DATA ARRAY (all 14 projects, preserved from original index.html)
     // =========================================================================
@@ -1956,7 +1853,7 @@
         term: "Summer 2023",
         categories: ["visual"],
         isVideo: false, youtubeId: "", embedUrl: "", externalUrl: "",
-        image: "./images/hawa-poster-1.jpg",
+        image: "./images/Project-01.jpg",
         fallbacks: [
           "./images/image_662b04.jpg",
           "./images/hawa-poster-1.png",
@@ -2451,19 +2348,7 @@
 
       list.forEach((p, idx) => {
         const fallbacks = (p.fallbacks || []).join("|");
-        const isPosterPair = Array.isArray(p.cardPosters) && p.cardPosters.length === 2;
-
-        // Card Media HTML
-        let mediaInner = "";
-        if (isPosterPair) {
-          mediaInner = p.cardPosters.map((pt) => `
-            <div class="poster-tile">
-              <img src="${pt.src}" data-fallbacks="${(pt.fallbacks || []).join("|")}" alt="${escapeAttr(pt.caption)}" loading="lazy" onerror="handleImgFallback(this)" />
-            </div>
-          `).join("");
-        } else {
-          mediaInner = `<img src="${p.image}" data-fallbacks="${fallbacks}" alt="${escapeAttr(p.title)}" loading="lazy" onerror="handleImgFallback(this)" />`;
-        }
+        const mediaInner = `<img src="${p.image}" data-fallbacks="${fallbacks}" alt="${escapeAttr(p.title)}" loading="lazy" onerror="handleImgFallback(this)" />`;
 
         const playBtnHtml = (p.isVideo && (p.youtubeId || p.embedUrl))
           ? `<button class="play-overlay-btn" title="Play Video" onclick="playInlineVideo(event, ${p.id})">▶</button>`
@@ -2473,7 +2358,7 @@
         card.className = `project-card aw-curtain ${p.isVideo ? "is-video" : "is-photo"}`;
         card.style.transitionDelay = `${Math.min(idx, 4) * 0.06}s`;
         card.innerHTML = `
-          <div class="card-media ${isPosterPair ? "is-poster-pair" : ""}" onclick="openDossier(${p.id}, 'scroll')">
+          <div class="card-media" onclick="openDossier(${p.id}, 'scroll')">
             <span class="media-format-badge">${p.type}</span>
             ${mediaInner}
             ${playBtnHtml}
