@@ -291,6 +291,11 @@
     .nav-cta:hover::before {
       transform: translateX(0);
     }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
     /* ============================================================
        FULL-BLEED CINEMATIC HERO (ALAN WAKE 2 × BTAS × TWIN PEAKS)
@@ -1542,6 +1547,10 @@
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .archive-controls { grid-template-columns: 1fr; }
       .search-input { width: 100%; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 0.82rem; letter-spacing: 0.14em; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .nav-cta { padding: 9px 10px; font-size: 0.6rem; letter-spacing: 0.1em; }
     }
     @media (max-width: 900px) {
       .nav-links, .nav-cta { display: none; }
@@ -1555,6 +1564,18 @@
       .cards-grid { grid-template-columns: 1fr; }
       .hero-meta-strip { grid-template-columns: 1fr; gap: 12px; }
       .modal-body { padding: 22px 20px; }
+    }
+    .dossier-preview {
+      width: 100%;
+      height: min(78vh, 1050px);
+      min-height: 560px;
+      border: 1px solid var(--rule-amber);
+      background: var(--bg-surface);
+    }
+    .dossier-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
   </style>
 </head>
@@ -1578,12 +1599,16 @@
         <li><a href="#introduction">Profile</a></li>
         <li><a href="#projects">14 Dossiers</a></li>
         <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
 
-    <a href="./Alavi_Ashraf_Eram_231012050_MSJ_Portfolio_Draft.docx" class="nav-cta" target="_blank" rel="noopener">
-      Download Dossier ↓
-    </a>
+    <div class="nav-actions">
+      <a href="#full-dossier" class="nav-cta">View Dossier</a>
+      <a href="./Alavi_Ashraf_Eram_231012050_MSJ_Portfolio_Draft.docx" class="nav-cta" target="_blank" rel="noopener">
+        Download Dossier ↓
+      </a>
+    </div>
   </header>
 
   <main>
@@ -1736,6 +1761,30 @@
 
     <div class="chapter-divider"></div>
 
+    <section class="chapter-section tone-pine" id="full-dossier">
+      <div class="container">
+        <div class="section-header aw-reveal">
+          <div>
+            <div class="section-kicker">Complete Portfolio • Online Reader</div>
+            <h2 class="section-title">Full Dossier</h2>
+          </div>
+        </div>
+        <div class="dossier-preview">
+          <iframe
+            title="Full portfolio dossier"
+            src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Falaviashraf-gif%2Falavi-portfolio%2Fmain%2FAlavi_Ashraf_Eram_231012050_MSJ_Portfolio_Draft.docx"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="editorial-copy" style="margin-top:16px;">
+          If the online preview does not load, <a href="./Alavi_Ashraf_Eram_231012050_MSJ_Portfolio_Draft.docx" target="_blank" rel="noopener">download the full dossier</a>.
+        </p>
+      </div>
+    </section>
+
+    <div class="chapter-divider"></div>
+
     <!-- SELF-REFLECTION & OBJECTIVES -->
     <section class="chapter-section tone-mahogany" id="reflection">
       <div class="container">
@@ -1772,7 +1821,7 @@
   </main>
 
   <!-- ARCHITECTURAL FOOTER -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <div class="footer-grid">
       <div>
         <div class="footer-brand">Alavi Ashraf Eram</div>
@@ -2297,7 +2346,7 @@
           });
 
           // Active Nav Highlight
-          const sections = ["hero", "introduction", "projects", "reflection"];
+          const sections = ["hero", "introduction", "projects", "full-dossier", "reflection", "contact"];
           let currentSec = "hero";
           for (const id of sections) {
             const node = document.getElementById(id);
